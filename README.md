@@ -6,6 +6,13 @@
 - 核心指标：商品成交额（GMV）、已交付订单数、客单价（AOV）
 - 交付物：[经营概览报告](outputs/reports/report_ch1_business.md)、15 张图表、数据底座验收脚本
 
+## 业务问题
+
+1. **销售节奏与下单习惯。** 平台在观察期内卖了多少，销售有明显的高低时段吗？顾客一单通常买几件、常用什么方式付款？
+2. **销售变化的来源。** 相同月份之间的成交额差了多少，差异主要来自订单数还是每单金额？买家人数和人均下单次数分别带来了多少订单变化？
+3. **客户覆盖与再次购买。** 订单的客户地址主要分布在哪些州和城市，哪些地区的交易表现变化较明显？客户首次购买后，在固定观察期内有多少人再次下单？
+4. **商品需求与销售结构。** 顾客主要买哪些品类和商品，成交集中在哪些价格区间？对比两个可比期间，哪些品类的销售变化值得进一步调查？
+
 ## 结论摘要
 
 - **销售表现**：全期商品成交额 13,181,027.13 BRL，已交付订单 96,211 笔，客单价 137.00 BRL；2017 年 11 月为峰值月（987,765.37 BRL）。
@@ -34,8 +41,8 @@ sql/02_overview/    第 1 章：经营概览查询与图表导出 SQL（旧版/ 
 scripts/            导入、数据画像、TSV 导出与出图脚本
 notebooks/          pandas 独立复核（T6）
 outputs/tables/     结果表与校验证据（TSV / CSV / JSON / LOG）
-outputs/charts/     图表（旧版/ 为历史留档）
-outputs/reports/    经营概览报告与结果表 HTML
+outputs/charts/     正式图表
+outputs/reports/    经营概览报告与结果表附录
 docs/               数据质量核验与业务口径
 data/               原始与中间数据，不纳入版本管理
 ```
@@ -166,27 +173,5 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 
 - [经营概览报告](outputs/reports/report_ch1_business.md)（15 张图）
 - [附录 B 完整结果表](outputs/reports/report_ch1_business.md#附录-b-完整结果表)，含畅销商品 Top 50，原始 TSV 位于 `outputs/tables/`。
-- 图表：`outputs/charts/`，每张图对应报告一个章节；`outputs/charts/旧版/` 为不再引用的历史版本
+- [图表目录](outputs/charts/)
 - 数据底座证据：`outputs/tables/d0_*`（导入回执、金额核对、异常清单）
-
-## 已知限制
-
-- 2018 年 9 月窗口仅保留极少订单，边界月不做单独结论；同期比较只用两年各自的 1–8 月。
-- 支付金额与「商品 + 运费」存在待解释差异（匹配订单 2,870.39 BRL），报告中单列，不作为分析口径。
-- `order_items.shipping_limit_date` 有 4 条落在 2020 年，属异常值，经营指标未使用该字段。
-- 复购只做 90 天同期对照与轻量购买次数分层，未做完整 RFM 与 cohort。
-- 除 `t7_charts.py` 外，结果表 TSV 需手动导出，仓库未提供自动导出脚本。
-
-## 不随仓库发布的内容
-
-以下内容在 `.gitignore` 中排除，克隆后不可见：
-
-| 路径 | 原因 |
-|---|---|
-| `data/` | 原始数据约 162 MB，按上述 Kaggle 链接自行下载 |
-| `AGENTS.md` | 内部协作约定，引用了未发布的进度文档 |
-| `docs/project_state.md` | 内部进度与交接记录 |
-| `docs/handoff_*.md` | 内部接续快照 |
-| `outputs/reports/report_outline_business.md` | 早期报告大纲，数字为占位符，已被正式报告取代 |
-| `开始项目.ipynb` | 项目启动模板，TODO 未完成，保留作本地草稿 |
-| `sql/02_overview/旧版/` | 历史归档 SQL（`001-经营分析.sql`、独立价格带旧版），不再作为当前查询来源 |

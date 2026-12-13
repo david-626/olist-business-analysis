@@ -13,3 +13,4 @@ outputs/reports/report_outline_business.md
 # 启动模板与旧版归档，不推送
 开始项目.ipynb
 sql/02_overview/旧版/
+/outputs/charts/旧版/
