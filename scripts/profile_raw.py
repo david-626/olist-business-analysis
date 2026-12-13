@@ -101,8 +101,8 @@ def check_fk(
 
 def main() -> None:
     log("Olist 经营分析原始 CSV 核验")
-    log(f"项目目录: {PROJECT_DIR}")
-    log(f"数据目录: {RAW_DIR}")
+    log("项目目录: .")
+    log(f"数据目录: {RAW_DIR.relative_to(PROJECT_DIR).as_posix()}")
     log()
 
     tables = {name: read_csv(name) for name in FILES}
@@ -162,7 +162,7 @@ def main() -> None:
     log()
 
     OUT_FILE.write_text("\n".join(_lines), encoding="utf-8")
-    print(f"\n已写入: {OUT_FILE}")
+    print(f"\n已写入: {OUT_FILE.relative_to(PROJECT_DIR).as_posix()}")
 
 
 if __name__ == "__main__":

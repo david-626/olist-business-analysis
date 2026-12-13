@@ -37,7 +37,7 @@
 
 ```text
 sql/01_quality/     第 0 章：建库建表、双粒度分析表、只读验收
-sql/02_overview/    第 1 章：经营概览查询与图表导出 SQL（旧版/ 不推送）
+sql/02_overview/    第 1 章：经营分析查询
 scripts/            导入、数据画像、TSV 导出与出图脚本
 notebooks/          pandas 独立复核（T6）
 outputs/tables/     结果表与校验证据（TSV / CSV / JSON / LOG）
@@ -90,16 +90,15 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 | 3 | 执行 `sql/01_quality/01_build_item_detail.sql` | 商品项粒度表 `item_detail` |
 | 4 | 执行 `sql/01_quality/02_build_order_analysis.sql` | 订单粒度表 `order_analysis` |
 | 5 | 执行 `sql/01_quality/03_acceptance_checks.sql` | 只读验收：金额对平、支付差异拆解、异常与时间范围 |
-| 6 | 在 `scripts/` 下运行 `python t7_charts.py` | 导出 T1–T4 结果表并绘制对应图表 |
-| 7 | 执行 `sql/02_overview/01–04`，按固定文件名导出 TSV | 其余结果表 |
-| 8 | 在 `scripts/` 下运行各 `t*_charts.py` | 补全报告所需图表 |
-| 9 | 打开 `outputs/reports/report_ch1_business.md` | 经营概览报告 |
+| 6 | 执行 `sql/02_overview/01–04`，按对应文件名导出 TSV | 经营分析结果表 |
+| 7 | 运行 `scripts/t7_charts.py` 和其他 `t*_charts.py` | 读取结果表并生成图表 |
+| 8 | 打开 `outputs/reports/report_ch1_business.md` | 经营概览报告 |
 
 说明：
 
 - 第 2 步要求 `olist_self` 的 8 张空表已存在；库内已有数据时脚本会拒绝导入，需先确认是否要 `--rebuild`。
 - 第 3、4 步依赖第 2 步完成；第 5 步纯 `SELECT`，不修改数据。
-- 第 6 步的 `t7_charts.py` 同时是公共绘图模块，其他图表脚本从它导入颜色、路径和 `save`/`setup_plot`，因此必须在 `scripts/` 目录下运行。
+- 如需直接查看或重画图表，可使用仓库已有的 `outputs/tables/` 结果。脚本从仓库相对路径读取 TSV。
 - 数据质量画像可选：`python scripts/profile_raw.py`，输出 `outputs/raw_profile.txt`。
 - pandas 独立复核见 `notebooks/02_overview_check.ipynb`，结果写入 `outputs/tables/t6_pandas_check_2026-12-13.tsv`。
 
@@ -118,13 +117,12 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 
 | 仓库文件 | Navicat 原文件 | 作用 |
 |---|---|---|
-| `00_chart_exports.sql` | — | 仅服务 `t7_charts.py` 的 T1–T4 结果表导出 |
 | `01_sales_analysis.sql` | `02sales_analysis` | 总体指标、月度/季度/小时趋势、购买结构、支付方式 |
 | `02_growth_decomposition.sql` | `03growth_decomposition` | 同期增长拆解与月度对称拆解 |
 | `03_customer_analysis.sql` | `04customer_analysis` | 州结构、城市 Top 10、客户分层、90 天复购 |
 | `04_product_analysis.sql` | `05product_analysis` | 热门品类、品类贡献、畅销商品、价格带 |
 
-**Navicat 编号比仓库编号大 1**，对应关系以本表为准。`00_chart_exports.sql` 只用于出图复现，业务口径查询以 `01–04` 为准。
+**Navicat 编号比仓库编号大 1**，对应关系以本表为准。
 
 ## 输出物
 

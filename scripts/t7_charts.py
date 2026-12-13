@@ -1,33 +1,9 @@
-"""T7：导出 T1–T4 结果表，并生成月度拆解、州结构与品类贡献图。
+"""从已发布的经营结果表生成月度趋势、量价拆解、州结构和品类贡献图。
 
-数据来源
-    读取 `sql/02_overview/00_chart_exports.sql`（T1–T4 图表导出查询；业务口径以 01–04 为准），
-    用 mysql.exe --login-path 只读执行，按 BLOCKS 标记切块导出 TSV。
-
-生成的结果表（outputs/tables/，日期后缀 2026-12-10）
-    t1_monthly_trend / t2_decomposition / t3_state_structure / t3_state_full_period /
-    t3_state_period_detail / t4_category_contribution
-
-生成的图（outputs/charts/）
-    t1_monthly_trend.png    双面板月度订单量与 GMV；报告已改用 t1_monthly_sales_combined.png，此图仅留档
-    t2_decomposition.png    月度 GMV 变化的订单量贡献与客单价贡献；对应报告 3.2
-    t3_state_full.png       全期州 Top 10（订单量 + GMV）；对应报告 4.1
-    t3_state_change_v2.png  两期州订单数与 GMV 变化（2018 vs 2017 的 1–8 月）；对应报告 4.2
-    t4_category.png         GMV 增量 Top 10 与主要负向品类；报告已改用 t4_category_same_period.png，此图仅留档
-
-注意点
-    - 本文件同时是公共绘图模块：其他 t*_charts.py 从这里导入 BLUE/ORANGE/TABLES/save/setup_plot，
-      因此需在 scripts/ 目录下运行，保证同级导入可解析。
-    - MySQL 客户端优先使用环境变量 MYSQL_BIN，未设置时使用 PATH 中的 mysql。
-    - 登录配置优先读 MYSQL_LOGIN_PATH，默认 olist。
-    - 只画 T1–T4，不导出其他结果表。
-    - 计算仍在 SQL，pandas 只读取结果表，不做二次聚合。
-    - 结果表与图带固定日期后缀，重跑不会覆盖其他日期的导出；报告引用的是其中固定版本。
+经营查询位于 sql/02_overview/01–04。本模块直接读取 outputs/tables/ 中的 TSV，
+并为其他绘图脚本提供通用配色、路径和保存函数。
 """
 
-import os
-import shutil
-import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -36,57 +12,14 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-# 图表导出查询；业务口径查询见 sql/02_overview/01–04
-QUERY = ROOT / "sql/02_overview/00_chart_exports.sql"
-MYSQL = os.environ.get("MYSQL_BIN") or "mysql"
-LOGIN_PATH = os.environ.get("MYSQL_LOGIN_PATH", "olist")
 TABLES = ROOT / "outputs/tables"
 CHARTS = ROOT / "outputs/charts"
-DATE = "2026-12-10"
 
 BLUE = "#2E86AB"
 ORANGE = "#F18F01"
 RED = "#C73E1D"
 GREEN = "#2A9D8F"
 GRAY = "#6C757D"
-
-BLOCKS = {
-    "t1_monthly_trend": ("-- T1：月度趋势拆解", "-- T2：月度对称拆解"),
-    "t2_decomposition": ("-- T2：月度对称拆解", "-- T3：客户州结构"),
-    "t3_state_structure": ("-- T3：客户州结构", "-- T3 附加：全期州占比"),
-    "t3_state_full_period": ("-- T3 附加：全期州占比", "-- T3 附加：州两期明细"),
-    "t3_state_period_detail": ("-- T3 附加：州两期明细", "-- T4：品类贡献"),
-    "t4_category_contribution": ("-- T4：品类贡献", "-- END T1-T4"),
-}
-
-
-def extract_block(text: str, start: str, end: str | None) -> str:
-    i = text.index(start)
-    j = text.index(end, i + len(start)) if end else len(text)
-    return text[i:j]
-
-
-def run_sql(sql: str) -> str:
-    cmd = [
-        str(MYSQL),
-        f"--login-path={LOGIN_PATH}",
-        "--protocol=TCP",
-        "--host=127.0.0.1",
-        "--port=3306",
-        "--default-character-set=utf8mb4",
-        "--batch",
-        "--database=olist_self",
-    ]
-    result = subprocess.run(
-        cmd,
-        input=sql.encode("utf-8"),
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(result.stderr.decode("utf-8", errors="replace"))
-    return result.stdout.decode("utf-8")
-
 
 def setup_plot() -> None:
     plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Arial Unicode MS"]
@@ -101,7 +34,7 @@ def save(fig: plt.Figure, name: str) -> None:
     path = CHARTS / name
     fig.savefig(path, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    print(f"saved {path}")
+    print(f"saved {name}")
 
 
 def chart_monthly(t1: pd.DataFrame) -> None:
@@ -283,30 +216,24 @@ def chart_category(t4: pd.DataFrame) -> None:
     save(fig, "t4_category.png")
 
 
+def read_result(filename: str) -> pd.DataFrame:
+    return pd.read_csv(TABLES / filename, sep="\t", na_values=["NULL"])
+
+
 def main() -> None:
-    if not Path(MYSQL).exists() and shutil.which(MYSQL) is None:
-        raise FileNotFoundError("找不到 mysql；请设置 MYSQL_BIN 或把 MySQL bin 加入 PATH")
-    if not QUERY.exists():
-        raise FileNotFoundError(f"找不到图表导出 SQL：{QUERY}")
-    TABLES.mkdir(parents=True, exist_ok=True)
+    monthly = read_result("t1_monthly_time_2026-12-12.tsv")
+    decomposition = read_result("t2_decomposition_2026-12-10.tsv")
+    state_full = read_result("t3_state_buyers_2026-12-12.tsv")
+    state_change = read_result("t3_state_period_detail_2026-12-10.tsv")
+    category = read_result("t4_category_contribution_2026-12-12.tsv")
+
     CHARTS.mkdir(parents=True, exist_ok=True)
     setup_plot()
-
-    text = QUERY.read_text(encoding="utf-8")
-    frames = {}
-    for name, (start, end) in BLOCKS.items():
-        sql = extract_block(text, start, end)
-        output = run_sql(sql)
-        path = TABLES / f"{name}_{DATE}.tsv"
-        path.write_text(output, encoding="utf-8")
-        frames[name] = pd.read_csv(path, sep="\t", na_values=["NULL"])
-        print(f"{name}: {len(frames[name])} rows -> {path}")
-
-    chart_monthly(frames["t1_monthly_trend"])
-    chart_decomposition(frames["t2_decomposition"])
-    chart_state_full(frames["t3_state_full_period"])
-    chart_state_change(frames["t3_state_full_period"], frames["t3_state_period_detail"])
-    chart_category(frames["t4_category_contribution"])
+    chart_monthly(monthly)
+    chart_decomposition(decomposition)
+    chart_state_full(state_full)
+    chart_state_change(state_full, state_change)
+    chart_category(category)
 
 
 if __name__ == "__main__":
