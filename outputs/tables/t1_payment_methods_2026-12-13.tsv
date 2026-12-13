@@ -1,0 +1,5 @@
+﻿payment_type	payment_brl	payment_share_pct	covered_orders	order_coverage_pct	missing_payment_value_records
+credit_card	12063100.59	78.4547	74095	77.0130	0
+boleto	2762300.80	17.9652	19140	19.8938	0
+voucher	342294.66	2.2262	3670	3.8145	0
+debit_card	208179.39	1.3539	1483	1.5414	0

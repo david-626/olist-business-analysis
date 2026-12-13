@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-05",
+  "executor": "Codex, explicitly authorized by user",
+  "database": "olist_self",
+  "rebuild_in_this_process": false,
+  "resumed_verification": true,
+  "tables": [
+    {
+      "table": "orders",
+      "pandas_records": 99441,
+      "csv_imported": 99441,
+      "mysql_records": 99441,
+      "pass": true
+    },
+    {
+      "table": "order_items",
+      "pandas_records": 112650,
+      "csv_imported": 112650,
+      "mysql_records": 112650,
+      "pass": true
+    },
+    {
+      "table": "customers",
+      "pandas_records": 99441,
+      "csv_imported": 99441,
+      "mysql_records": 99441,
+      "pass": true
+    },
+    {
+      "table": "reviews",
+      "pandas_records": 99224,
+      "csv_imported": 99224,
+      "mysql_records": 99224,
+      "pass": true
+    },
+    {
+      "table": "payments",
+      "pandas_records": 103886,
+      "csv_imported": 103886,
+      "mysql_records": 103886,
+      "pass": true
+    },
+    {
+      "table": "products",
+      "pandas_records": 32951,
+      "csv_imported": 32951,
+      "mysql_records": 32951,
+      "pass": true
+    },
+    {
+      "table": "sellers",
+      "pandas_records": 3095,
+      "csv_imported": 3095,
+      "mysql_records": 3095,
+      "pass": true
+    },
+    {
+      "table": "product_category_translation",
+      "pandas_records": 71,
+      "csv_imported": 71,
+      "mysql_records": 71,
+      "pass": true
+    }
+  ],
+  "field_types_checked": 47,
+  "fidelity_samples": 14,
+  "all_pass": true,
+  "rejected_rows": 0,
+  "import_mysql_warnings": 0,
+  "scope": "D0-1 only; D0-2 through D0-5 not executed; CP1 not yet passed"
+}

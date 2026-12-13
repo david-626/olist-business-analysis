@@ -1,0 +1,9 @@
+﻿table,pandas_records,csv_imported,mysql_records,pass
+orders,99441,99441,99441,True
+order_items,112650,112650,112650,True
+customers,99441,99441,99441,True
+reviews,99224,99224,99224,True
+payments,103886,103886,103886,True
+products,32951,32951,32951,True
+sellers,3095,3095,3095,True
+product_category_translation,71,71,71,True

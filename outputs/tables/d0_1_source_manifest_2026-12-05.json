@@ -1,0 +1,109 @@
+[
+  {
+    "table": "orders",
+    "file": "olist_orders_dataset.csv",
+    "pandas_records": 99441,
+    "bytes": 17654914,
+    "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+    "date_formats": {
+      "order_purchase_timestamp": {
+        "second_precision_records": 99441,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      },
+      "order_approved_at": {
+        "second_precision_records": 99281,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      },
+      "order_delivered_carrier_date": {
+        "second_precision_records": 97658,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      },
+      "order_delivered_customer_date": {
+        "second_precision_records": 96476,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      },
+      "order_estimated_delivery_date": {
+        "second_precision_records": 99441,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      }
+    }
+  },
+  {
+    "table": "order_items",
+    "file": "olist_order_items_dataset.csv",
+    "pandas_records": 112650,
+    "bytes": 14459765,
+    "sha256": "0904591e7a47c0b2f19942e98b208438331b8bf77f858d1f5f65c6be4f9f51e7",
+    "date_formats": {
+      "shipping_limit_date": {
+        "second_precision_records": 0,
+        "minute_precision_records": 112650,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      }
+    }
+  },
+  {
+    "table": "customers",
+    "file": "olist_customers_dataset.csv",
+    "pandas_records": 99441,
+    "bytes": 9033957,
+    "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+    "date_formats": {}
+  },
+  {
+    "table": "reviews",
+    "file": "olist_order_reviews_dataset.csv",
+    "pandas_records": 99224,
+    "bytes": 14451670,
+    "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+    "date_formats": {
+      "review_creation_date": {
+        "second_precision_records": 99224,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      },
+      "review_answer_timestamp": {
+        "second_precision_records": 99224,
+        "minute_precision_records": 0,
+        "minute_conversion": "YYYY/M/D H:MM -> YYYY-MM-DD HH:MM:00; source seconds unavailable"
+      }
+    }
+  },
+  {
+    "table": "payments",
+    "file": "olist_order_payments_dataset.csv",
+    "pandas_records": 103886,
+    "bytes": 5777138,
+    "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+    "date_formats": {}
+  },
+  {
+    "table": "products",
+    "file": "olist_products_dataset.csv",
+    "pandas_records": 32951,
+    "bytes": 2379446,
+    "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "date_formats": {}
+  },
+  {
+    "table": "sellers",
+    "file": "olist_sellers_dataset.csv",
+    "pandas_records": 3095,
+    "bytes": 174703,
+    "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "date_formats": {}
+  },
+  {
+    "table": "product_category_translation",
+    "file": "product_category_name_translation.csv",
+    "pandas_records": 71,
+    "bytes": 2613,
+    "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+    "date_formats": {}
+  }
+]

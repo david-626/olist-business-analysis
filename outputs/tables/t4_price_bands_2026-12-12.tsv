@@ -1,0 +1,8 @@
+price_band_brl	item_count	gmv_brl	item_share_pct	gmv_share_pct
+[0, 50)	38129	1194027.30	34.7006	9.0587
+[50, 100)	32399	2423302.83	29.4858	18.3848
+[100, 200)	26370	3774075.41	23.9989	28.6326
+[200, 500)	9883	2923832.23	8.9944	22.1821
+[500, +inf)	3099	2865789.36	2.8203	21.7418
+missing_price	0	NULL	NULL	NULL
+negative_price	0	NULL	NULL	NULL

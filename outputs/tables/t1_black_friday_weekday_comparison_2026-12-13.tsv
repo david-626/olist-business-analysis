@@ -1,0 +1,5 @@
+﻿window_label	delivered_orders	gmv_brl	aov_brl	gmv_delta_brl	order_effect_brl	aov_effect_brl	month_order_share_pct	month_gmv_share_pct
+11 月 10–13 日	678.0000	87904.64	129.6529	NULL	NULL	NULL	NULL	NULL
+11 月 17–20 日	702.0000	114763.84	163.4813	NULL	NULL	NULL	NULL	NULL
+前两个窗口平均	690.0000	101334.24	146.8612	NULL	NULL	NULL	NULL	NULL
+11 月 24–27 日	2411.0000	301082.84	124.8788	199748.60	233832.30	-34083.70	33.0772	30.4812

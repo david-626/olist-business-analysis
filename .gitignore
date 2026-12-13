@@ -1,0 +1,15 @@
+data/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+
+# 内部过程稿，不发布
+AGENTS.md
+docs/project_state.md
+docs/handoff_*.md
+outputs/reports/report_outline_business.md
+
+# 启动模板与旧版归档，不推送
+开始项目.ipynb
+sql/02_overview/旧版/

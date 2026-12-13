@@ -1,0 +1,84 @@
+Olist 经营分析原始 CSV 核验
+项目目录: .
+数据目录: data/raw
+
+一、文件行数与列名
+orders: 99441 行, 8 列
+  列名: ['order_id', 'customer_id', 'order_status', 'order_purchase_timestamp', 'order_approved_at', 'order_delivered_carrier_date', 'order_delivered_customer_date', 'order_estimated_delivery_date']
+order_items: 112650 行, 7 列
+  列名: ['order_id', 'order_item_id', 'product_id', 'seller_id', 'shipping_limit_date', 'price', 'freight_value']
+customers: 99441 行, 5 列
+  列名: ['customer_id', 'customer_unique_id', 'customer_zip_code_prefix', 'customer_city', 'customer_state']
+payments: 103886 行, 5 列
+  列名: ['order_id', 'payment_sequential', 'payment_type', 'payment_installments', 'payment_value']
+products: 32951 行, 9 列
+  列名: ['product_id', 'product_category_name', 'product_name_lenght', 'product_description_lenght', 'product_photos_qty', 'product_weight_g', 'product_length_cm', 'product_height_cm', 'product_width_cm']
+sellers: 3095 行, 4 列
+  列名: ['seller_id', 'seller_zip_code_prefix', 'seller_city', 'seller_state']
+translation: 71 行, 2 列
+  列名: ['product_category_name', 'product_category_name_english']
+
+二、候选键
+orders 候选键 ['order_id']: 行数=99441, 空值行=0, 重复行(含首次)=0, 去重后=99441
+order_items 候选键 ['order_id', 'order_item_id']: 行数=112650, 空值行=0, 重复行(含首次)=0, 去重后=112650
+customers 候选键 ['customer_id']: 行数=99441, 空值行=0, 重复行(含首次)=0, 去重后=99441
+payments 候选键 ['order_id', 'payment_sequential']: 行数=103886, 空值行=0, 重复行(含首次)=0, 去重后=103886
+products 候选键 ['product_id']: 行数=32951, 空值行=0, 重复行(含首次)=0, 去重后=32951
+sellers 候选键 ['seller_id']: 行数=3095, 空值行=0, 重复行(含首次)=0, 去重后=3095
+translation 候选键 ['product_category_name']: 行数=71, 空值行=0, 重复行(含首次)=0, 去重后=71
+
+三、购买日期
+orders.order_purchase_timestamp: 有效=99441, 空值/不可解析=0, 范围=2016-09-04 21:15:19 ~ 2018-10-17 17:30:18
+
+四、金额字段
+order_items.price: 空值/不可解析=0, <=0=0, <0=0, min=0.85, max=6735.0
+order_items.freight_value: 空值/不可解析=0, <=0=383, <0=0, min=0.0, max=409.68
+payments.payment_value: 空值/不可解析=0, <=0=9, <0=0, min=0.0, max=13664.08
+
+五、表间关联覆盖率
+关联覆盖 orders -> customers: 子表去重键=99441, 未匹配=0, 未匹配占比=0.0000%
+关联覆盖 order_items -> orders: 子表去重键=98666, 未匹配=0, 未匹配占比=0.0000%
+关联覆盖 order_items -> products: 子表去重键=32951, 未匹配=0, 未匹配占比=0.0000%
+关联覆盖 order_items -> sellers: 子表去重键=3095, 未匹配=0, 未匹配占比=0.0000%
+关联覆盖 payments -> orders: 子表去重键=99440, 未匹配=0, 未匹配占比=0.0000%
+关联覆盖 products -> translation: 子表去重键=73, 未匹配=2, 未匹配占比=2.7397%
+
+六、订单状态与月份分布
+order_status 分布:
+order_status
+delivered      96478
+shipped         1107
+canceled         625
+unavailable      609
+invoiced         314
+processing       301
+created            5
+approved           2
+按购买月份订单数:
+order_purchase_timestamp
+2016-09       4
+2016-10     324
+2016-12       1
+2017-01     800
+2017-02    1780
+2017-03    2682
+2017-04    2404
+2017-05    3700
+2017-06    3245
+2017-07    4026
+2017-08    4331
+2017-09    4285
+2017-10    4631
+2017-11    7544
+2017-12    5673
+2018-01    7269
+2018-02    6728
+2018-03    7211
+2018-04    6939
+2018-05    6873
+2018-06    6167
+2018-07    6292
+2018-08    6512
+2018-09      16
+2018-10       4
+Freq: M

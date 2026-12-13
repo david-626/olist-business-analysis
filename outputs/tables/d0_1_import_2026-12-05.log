@@ -1,0 +1,23 @@
+2026-12-05T17:09:47+08:00 FAILED: ValueError: time data "2017/9/19 9:45" doesn't match format "%Y-%m-%d %H:%M:%S", at position 0. You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.
+2026-12-05T17:10:34+08:00 PREFLIGHT PASS: eight source files, headers, field ranges, dates and encoding
+2026-12-05T17:10:34+08:00 SERVER 8.0.42	root@localhost
+2026-12-05T17:10:34+08:00 REBUILD START: fixed target olist_self; setup_sha256=ce7635dbb96ca27c5ad8823964114522d09bb83b8f2c08350a0e726953d07e64
+2026-12-05T17:10:35+08:00 REBUILD DONE: eight empty raw tables; charset utf8mb4
+2026-12-05T17:10:44+08:00 IMPORTED orders: 99441 records; zero rejected rows/warnings
+2026-12-05T17:10:48+08:00 IMPORTED order_items: 112650 records; zero rejected rows/warnings
+2026-12-05T17:10:51+08:00 IMPORTED customers: 99441 records; zero rejected rows/warnings
+2026-12-05T17:10:56+08:00 IMPORTED reviews: 99224 records; zero rejected rows/warnings
+2026-12-05T17:10:58+08:00 IMPORTED payments: 103886 records; zero rejected rows/warnings
+2026-12-05T17:10:58+08:00 IMPORTED products: 32951 records; zero rejected rows/warnings
+2026-12-05T17:10:59+08:00 IMPORTED sellers: 3095 records; zero rejected rows/warnings
+2026-12-05T17:10:59+08:00 IMPORTED product_category_translation: 71 records; zero rejected rows/warnings
+2026-12-05T17:10:59+08:00 MYSQL ERROR/WARNING: ERROR 1267 (HY000) at line 2: Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='
+
+2026-12-05T17:10:59+08:00 FAILED: RuntimeError: mysql exited 1; see import log
+2026-12-05T17:12:08+08:00 PREFLIGHT PASS: eight source files, headers, field ranges, dates and encoding
+2026-12-05T17:12:08+08:00 SERVER 8.0.42	root@localhost
+2026-12-05T17:12:08+08:00 RESUME: read-only fidelity verification; reuse saved successful counts/types; no reset or import
+2026-12-05T17:12:10+08:00 D0-1 PASS: 8 tables; 550759 records; 47 field types; 14 fidelity samples

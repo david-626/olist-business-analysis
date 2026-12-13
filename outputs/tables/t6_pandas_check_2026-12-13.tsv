@@ -1,0 +1,15 @@
+check_item	sql_value	pandas_value	abs_diff	pass
+monthly_rows	20	20	0.0	True
+delivered_orders_total	96211	96211	0.0	True
+gmv_total	13181027.13	13181027.13	0.0	True
+aov_total	137.0	137.0	0.0	True
+max_monthly_orders_abs_diff	—	—	0.0	True
+max_monthly_gmv_abs_diff	—	—	0.0	True
+max_monthly_aov_abs_diff	—	—	0.0	True
+p0_orders	21998	21998	0.0	True
+p0_gmv	2993456.13	2993456.13	0.0	True
+p0_aov	136.08	136.08	0.0	True
+p1_orders	52783	52783	0.0	True
+p1_gmv	7218125.12	7218125.12	0.0	True
+p1_aov	136.75	136.75	0.0	True
+delivered_without_items	0	0	0.0	True

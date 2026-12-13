@@ -1,0 +1,123 @@
+[
+  {
+    "check": "review_newlines",
+    "order_id": "9d6f15f95d01e79bd1349cc208361f09",
+    "review_id": "4b49719c8a200003f700d3d986ea1a19",
+    "utf8_sha256": "b99a485dc4fd1c38630551d5c6a09a664240acfc7f4f40b94a01a000d618949f",
+    "preview": "Mas um pouco ,travando...pelo valor ta Boa.\r\n",
+    "pass": true
+  },
+  {
+    "check": "review_newlines",
+    "order_id": "2ca73e2ff9e3a186ad1e1ffb9b1d9c10",
+    "review_id": "fe3db7c069d694bab50cc43463f91608",
+    "utf8_sha256": "9f0c2ba406305e2d40de03601ba90f9329f5ea95aa9003c817957e40c15d232e",
+    "preview": "A compra foi realizada facilmente.\r\nA entrega foi efetuada muito antes do prazo dado.\r\nO produto já começou a ser usado e até o presente,\r\nsem problemas.",
+    "pass": true
+  },
+  {
+    "check": "review_newlines",
+    "order_id": "548df2c6e5f089574614894bca78acf5",
+    "review_id": "e233e51d11511bf30e568c76360ace52",
+    "utf8_sha256": "13cf10f23aa52704fc11246a175de1bfa06b54f52a1fede09cb2ffee7d00fae5",
+    "preview": "recebi somente 1 controle Midea Split ESTILO.\r\nFaltou Controle Remoto para Ar Condicionado Consul",
+    "pass": true
+  },
+  {
+    "check": "review_newlines",
+    "order_id": "32638fbca8d1a197e649fd5138e12049",
+    "review_id": "6a0969d0769d2f3ff6438809a1cc455e",
+    "utf8_sha256": "5dfe96aaac8796b70e7cf45d74c5812f43853de29ffde9b848f9b019c6586aef",
+    "preview": "Ocorreu tudo como contratado sendo a entrega realizada antes do prazo \r\n Estou satisfeita\r\n",
+    "pass": true
+  },
+  {
+    "check": "review_newlines",
+    "order_id": "4b32a4cdfc1b80066a8ee3a4b7a2094f",
+    "review_id": "750d4311e8ddb6cba549ee86f06f0cca",
+    "utf8_sha256": "33ece5d0580a2507081f32c546e8ee2214cf6e0ed62b25004225869e14f938da",
+    "preview": "Produto entregue como solicitado, e com muita brevidade. Parabéns!\r\n",
+    "pass": true
+  },
+  {
+    "check": "leading_zero_postcode",
+    "table": "customers",
+    "id": "18955e83d337fd6b2def6b18a428ac77",
+    "source": "09790",
+    "mysql": "09790",
+    "pass": true
+  },
+  {
+    "check": "leading_zero_postcode",
+    "table": "customers",
+    "id": "4e7b3e00288586ebd08712fdd0374a03",
+    "source": "01151",
+    "mysql": "01151",
+    "pass": true
+  },
+  {
+    "check": "leading_zero_postcode",
+    "table": "customers",
+    "id": "b2b6027bc5c5109e529d4dc6358b12c3",
+    "source": "08775",
+    "mysql": "08775",
+    "pass": true
+  },
+  {
+    "check": "leading_zero_postcode",
+    "table": "sellers",
+    "id": "c0f3eea2e14555b6faeea3dd58c1b1c3",
+    "source": "04195",
+    "mysql": "04195",
+    "pass": true
+  },
+  {
+    "check": "leading_zero_postcode",
+    "table": "sellers",
+    "id": "768a86e36ad6aae3d03ee3c6433d61df",
+    "source": "01529",
+    "mysql": "01529",
+    "pass": true
+  },
+  {
+    "check": "leading_zero_postcode",
+    "table": "sellers",
+    "id": "8bd0f31cf0a614c658f6763bd02dea69",
+    "source": "01222",
+    "mysql": "01222",
+    "pass": true
+  },
+  {
+    "check": "empty_to_null",
+    "table": "orders",
+    "column": "order_approved_at",
+    "id": "00b1cb0320190ca0daa2c88b35206009",
+    "source": "",
+    "mysql_is_null": [
+      "1"
+    ],
+    "pass": true
+  },
+  {
+    "check": "empty_to_null",
+    "table": "reviews",
+    "column": "review_comment_message",
+    "id": "7bc2406110b926393aa56f80a40eba40",
+    "source": "",
+    "mysql_is_null": [
+      "1"
+    ],
+    "pass": true
+  },
+  {
+    "check": "empty_to_null",
+    "table": "products",
+    "column": "product_category_name",
+    "id": "a41e356c76fab66334f36de622ecbd3a",
+    "source": "",
+    "mysql_is_null": [
+      "1"
+    ],
+    "pass": true
+  }
+]
