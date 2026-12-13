@@ -164,8 +164,8 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 
 ## 输出物
 
-- 报告：[outputs/reports/report_ch1_business.md](outputs/reports/report_ch1_business.md)（15 张图，附录含结果表索引与畅销商品 Top 50）
-- 结果表 HTML：[outputs/reports/report_ch1_tables.html](outputs/reports/report_ch1_tables.html)
+- [经营概览报告](outputs/reports/report_ch1_business.md)（15 张图）
+- [附录 B 完整结果表](outputs/reports/report_ch1_business.md#附录-b-完整结果表)，含畅销商品 Top 50，原始 TSV 位于 `outputs/tables/`。
 - 图表：`outputs/charts/`，每张图对应报告一个章节；`outputs/charts/旧版/` 为不再引用的历史版本
 - 数据底座证据：`outputs/tables/d0_*`（导入回执、金额核对、异常清单）
 
