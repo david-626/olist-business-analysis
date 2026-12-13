@@ -1,3 +1,6 @@
+# 运行前请单独安装 Python 3.10+ 和 MySQL 8.0 服务端及命令行客户端。
+# Python 依赖通过 python -m pip install -r requirements.txt 安装。
+numpy>=1.23.2,<3
 pandas>=2.2,<4
 matplotlib>=3.8,<4
 jupyterlab>=4,<5

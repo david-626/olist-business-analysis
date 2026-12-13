@@ -65,43 +65,19 @@ data/               原始与中间数据，不纳入版本管理
 
 `data/` 已在 `.gitignore` 中排除，克隆仓库后需自行下载。文件行数基准与质量核验结论见 [docs/data_quality.md](docs/data_quality.md)。
 
-## 环境要求
+## 安装与连接
 
-- Python 3.9+（开发环境为 Anaconda）
-- MySQL 8.0，工作库固定为 `olist_self`
-- 依赖安装：
+运行环境与 Python 依赖见 [requirements.txt](requirements.txt)。
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-- MySQL 客户端路径：脚本按 `MYSQL_BIN` 环境变量 → 本机默认路径 → PATH 中的 `mysql` 顺序查找。找不到时会直接报错，不静默失败。
-- 登录配置：脚本使用 `mysql.exe --login-path`，不读取也不打印密码。默认 login path 为 `olist`，可用 `MYSQL_LOGIN_PATH` 覆盖。首次使用先配置：
+首次运行查询前，配置本机 MySQL 的登录路径。脚本默认使用 `olist`，可通过 `MYSQL_LOGIN_PATH` 指定。需要指定客户端位置时，设置 `MYSQL_BIN`。
 
 ```bash
 mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=root -p
 ```
-
-## 破坏性操作警告
-
-> **`python scripts/d0_1_import.py --rebuild` 会执行 `sql/01_quality/00_setup.sql`，该文件第一条语句是 `DROP DATABASE IF EXISTS olist_self`。**
-> 这意味着 `olist_self` 会被整库删除后重建：原始 8 张表、`item_detail`、`order_analysis` 以及库内任何自建对象都会丢失，且不可回滚。
-
-执行前请确认：
-
-1. 目标库确实是 `olist_self`，不是其他工作库；
-2. 库内没有尚未导出的结果或临时表；
-3. 必要时先备份：`mysqldump --login-path=olist olist_self > olist_self_backup.sql`。
-
-其余两种模式的行为：
-
-| 模式 | 行为 |
-|---|---|
-| 默认（不带参数） | 建库建表已完成时逐表插入；**任一张目标表非空就整体拒绝导入**，防止重复导入 |
-| `--rebuild` | 先 `DROP DATABASE` 再重建 8 张空表，然后导入 |
-| `--verify-only` | 只读复核：复用已保存的导入回执，校验源文件与库内行数、字段类型，不写库 |
-
-`--rebuild` 与 `--verify-only` 互斥。另外 `sql/01_quality/01_build_item_detail.sql`、`02_build_order_analysis.sql` 内部也会 `DROP TABLE IF EXISTS` 后重建，重跑会覆盖同名分析表。
 
 ## 复现步骤
 
@@ -126,25 +102,6 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 - 第 6 步的 `t7_charts.py` 同时是公共绘图模块，其他图表脚本从它导入颜色、路径和 `save`/`setup_plot`，因此必须在 `scripts/` 目录下运行。
 - 数据质量画像可选：`python scripts/profile_raw.py`，输出 `outputs/raw_profile.txt`。
 - pandas 独立复核见 `notebooks/02_overview_check.ipynb`，结果写入 `outputs/tables/t6_pandas_check_2026-12-13.tsv`。
-
-## 图表依赖固定日期 TSV
-
-各图表脚本**不重新查库**，只读取 `outputs/tables/` 下文件名写死的结果表。文件名与日期常量必须完全对应，否则报 `FileNotFoundError`。
-
-| 脚本 | 日期常量 | 读取的 TSV | 生成的图 |
-|---|---|---|---|
-| `t7_charts.py` | `DATE = "2026-12-10"` | 先由 `00_chart_exports.sql` 导出 `t1_monthly_trend`、`t2_decomposition`、`t3_state_structure`、`t3_state_full_period`、`t3_state_period_detail`、`t4_category_contribution` | `t1_monthly_trend.png`、`t2_decomposition.png`、`t3_state_full.png`、`t3_state_change_v2.png`、`t4_category.png` |
-| `t1_time_charts.py` | `DATE = "2026-12-12"` | `t1_monthly_time`、`t1_quarterly_sales`、`t1_hourly_sales` | `t1_monthly_sales_combined.png`、`t1_quarterly_sales.png`、`t1_hourly_sales.png` |
-| `t1_sales_charts.py` | `RESULT_DATE = "2026-12-13"` | `t1_basket_structure`、`t1_payment_methods` | `t1_basket_structure.png`、`t1_payment_methods.png` |
-| `t3_customer_charts.py` | `DATE = "2026-12-12"` | `t3_city_top10`、`t3_customer_segments`、`t3_repurchase_90d` | `t3_city_distribution.png`、`t3_customer_segments.png`、`t3_repurchase_monthly.png` |
-| `t4_product_charts.py` | `DATE = "2026-12-12"` | `t4_popular_categories`、`t4_category_contribution`、`t4_top_products`、`t4_price_bands_positive` | `t4_category_full.png`、`t4_category_same_period.png`、`t4_price_bands.png`、`t4_top_products.png` |
-
-注意事项：
-
-1. 除 `t7_charts.py` 自带的导出外，其余 TSV 需要在 MySQL 客户端执行 `sql/02_overview/01–04` 中对应查询后手动导出，文件名必须带脚本要求的日期后缀。
-2. 同名结果表存在多个日期版本（如 `t4_category_contribution_2026-12-10.tsv` 与 `_2026-12-12.tsv`），脚本只读其中固定的一份，不会自动选最新。
-3. 重新导出时两种做法二选一：保持 TSV 文件名不变；或同步修改脚本顶部的日期常量，否则图表会用旧数据或直接报错。
-4. 报告引用的是上述固定版本，重跑导出到新日期不会自动影响已发布图表。
 
 ## SQL 文件说明
 
