@@ -106,23 +106,21 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 
 第 0 章（`sql/01_quality/`）：
 
-| 仓库文件 | Navicat 原文件 | 作用 |
-|---|---|---|
-| `00_setup.sql` | `0-0建表导入` | 建 `olist_self` 与 8 张原始表（**含 DROP DATABASE**） |
-| `01_build_item_detail.sql` | `01-1建表item_detail` | 商品项粒度表 |
-| `02_build_order_analysis.sql` | `01-2建表order_analysis` | 订单粒度表 |
-| `03_acceptance_checks.sql` | `01data` | 只读验收 |
+| 仓库文件 | 作用 |
+|---|---|
+| `00_setup.sql` | 建 `olist_self` 与 8 张原始表（**含 DROP DATABASE**） |
+| `01_build_item_detail.sql` | 商品项粒度表 |
+| `02_build_order_analysis.sql` | 订单粒度表 |
+| `03_acceptance_checks.sql` | 只读验收 |
 
 第 1 章（`sql/02_overview/`）：
 
-| 仓库文件 | Navicat 原文件 | 作用 |
-|---|---|---|
-| `01_sales_analysis.sql` | `02sales_analysis` | 总体指标、月度/季度/小时趋势、购买结构、支付方式 |
-| `02_growth_decomposition.sql` | `03growth_decomposition` | 同期增长拆解与月度对称拆解 |
-| `03_customer_analysis.sql` | `04customer_analysis` | 州结构、城市 Top 10、客户分层、90 天复购 |
-| `04_product_analysis.sql` | `05product_analysis` | 热门品类、品类贡献、畅销商品、价格带 |
-
-**Navicat 编号比仓库编号大 1**，对应关系以本表为准。
+| 仓库文件 | 作用 |
+|---|---|
+| `01_sales_analysis.sql` | 总体指标、月度/季度/小时趋势、购买结构、支付方式 |
+| `02_growth_decomposition.sql` | 同期增长拆解与月度对称拆解 |
+| `03_customer_analysis.sql` | 州结构、城市 Top 10、客户分层、90 天复购 |
+| `04_product_analysis.sql` | 热门品类、品类贡献、畅销商品、价格带 |
 
 ## 输出物
 
