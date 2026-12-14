@@ -8,7 +8,7 @@
     t1_payment_methods.png         支付方式
 """
 
-from t7_charts import BLUE, CHARTS, GREEN, ORANGE, read_result, save, setup_plot
+from t7_charts import BLUE, GREEN, ORANGE, read_result, save, setup_plot
 
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
@@ -196,7 +196,6 @@ def plot_payment_methods(payments):
 
 
 def main() -> None:
-    CHARTS.mkdir(parents=True, exist_ok=True)
     setup_plot()
     plot_monthly_combined(read_result("t1_monthly_time_2026-12-12.tsv"))
     plot_quarterly(read_result("t1_quarterly_sales_2026-12-12.tsv"))

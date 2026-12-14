@@ -1,4 +1,4 @@
-"""从已发布的经营结果表生成量价拆解、州结构和品类贡献图。
+"""从已发布的经营结果表生成量价拆解和客户州结构图。
 
 经营查询位于 sql/02_overview/01–04。本模块直接读取 outputs/tables/ 中的 TSV，
 并为其他绘图脚本提供通用配色、路径和保存函数。
@@ -31,6 +31,7 @@ def setup_plot() -> None:
 
 
 def save(fig: plt.Figure, name: str) -> None:
+    CHARTS.mkdir(parents=True, exist_ok=True)
     path = CHARTS / name
     fig.savefig(path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -128,47 +129,6 @@ def chart_state_change(t3f: pd.DataFrame, t3d: pd.DataFrame) -> None:
     save(fig, "t3_state_change_v2.png")
 
 
-def chart_category(t4: pd.DataFrame) -> None:
-    t4 = t4.copy()
-    t4["label"] = t4["category_en"].fillna(t4["category_pt"])
-    top = t4.sort_values("gmv_delta", ascending=False).head(10)
-    bottom = t4.sort_values("gmv_delta").head(5)
-    plot = pd.concat([top, bottom]).drop_duplicates(subset=["category_pt"]).sort_values("gmv_delta")
-
-    y = list(range(len(plot)))
-    colors = [BLUE if value >= 0 else RED for value in plot["gmv_delta"]]
-    fig, ax = plt.subplots(figsize=(12, 7))
-    ax.barh(y, plot["gmv_delta"], color=colors)
-    ax.set_yticks(y)
-    ax.set_yticklabels(plot["label"])
-    ax.axvline(0, color=GRAY, linewidth=0.8)
-    ax.set_xlabel("GMV 增量（BRL）")
-    ax.set_title("品类贡献：GMV 增量 Top 10 与主要负向品类（2018 Jan–Aug vs 2017 Jan–Aug）", fontsize=12)
-
-    for i, (value, pct) in enumerate(zip(plot["gmv_delta"], plot["share_of_delta_pct"])):
-        ax.text(
-            value + (5000 if value >= 0 else -5000),
-            i,
-            f"{pct:+.2f}%",
-            va="center",
-            ha="left" if value >= 0 else "right",
-            fontsize=8,
-        )
-
-    top5 = top.head(5)["share_of_delta_pct"].sum()
-    top10 = top["share_of_delta_pct"].sum()
-    uncategorized = t4.loc[t4["category_flag"] == "uncategorized", "share_of_delta_pct"].sum()
-    fig.text(
-        0.01,
-        0.01,
-        f"Top 5 贡献 {top5:.1f}%，Top 10 贡献 {top10:.1f}%；未分类 {uncategorized:.2f}%。",
-        fontsize=8,
-        color=GRAY,
-    )
-    fig.tight_layout()
-    save(fig, "t4_category.png")
-
-
 def read_result(filename: str) -> pd.DataFrame:
     return pd.read_csv(TABLES / filename, sep="\t", na_values=["NULL"])
 
@@ -177,14 +137,11 @@ def main() -> None:
     decomposition = read_result("t2_decomposition_2026-12-10.tsv")
     state_full = read_result("t3_state_buyers_2026-12-12.tsv")
     state_change = read_result("t3_state_period_detail_2026-12-10.tsv")
-    category = read_result("t4_category_contribution_2026-12-12.tsv")
 
-    CHARTS.mkdir(parents=True, exist_ok=True)
     setup_plot()
     chart_decomposition(decomposition)
     chart_state_full(state_full)
     chart_state_change(state_full, state_change)
-    chart_category(category)
 
 
 if __name__ == "__main__":

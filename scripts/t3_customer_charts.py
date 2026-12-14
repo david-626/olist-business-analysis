@@ -10,29 +10,22 @@
     t3_repurchase_monthly.png 按首购月份的 90 天复购率；对应报告 4.3
 
 注意点
-    - `plot_state_buyers()` 已停止调用：州维度改由 t7_charts 出图（订单量 + GMV），此函数仅留作历史。
     - 城市按“州 + 城市”组合命名并做 title case；左右两侧共用同一订单量排序，避免两张图顺序错位。
     - 复购率分母只含“首购 + 90 天早于 2018-09-01”的用户；2018-06 样本不完整、7–8 月留空，
       灰色带是观察期不足的提示区间，空白不能读成 0 复购。
     - 客户分层每人只归一组，客户占比与 GMV 占比各自合计 100%，人数不可跨组相加。
-    - 依赖 scripts/ 为工作目录（从 t7_charts 导入公共配色与保存函数）。
+    - 从仓库根目录运行，复用 t7_charts 的结果表读取和出图设置。
 """
 
-from t7_charts import BLUE, GREEN, ORANGE, TABLES, save, setup_plot
+from t7_charts import BLUE, GREEN, ORANGE, read_result, save, setup_plot
 
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, PercentFormatter
-import pandas as pd
 
 
-DATE = "2026-12-12"
 INK = "#20344A"
 MUTED = "#526477"
 GRID = "#E4EBF1"
-
-
-def read_result(name):
-    return pd.read_csv(TABLES / f"t3_{name}_{DATE}.tsv", sep="\t")
 
 
 def title_and_note(fig, title, note):
@@ -56,21 +49,6 @@ def horizontal_bars(ax, values, color, label, fmt):
     ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:,.0f}"))
     ax.bar_label(bars, labels=[fmt(value) for value in values], padding=5,
                  fontsize=9, color=INK)
-
-
-def plot_state_buyers(states):
-    top = states.nlargest(10, "buyers")
-    fig, ax = plt.subplots(figsize=(10.8, 5.5))
-    fig.subplots_adjust(left=0.135, right=0.95, top=0.75, bottom=0.17)
-    title_and_note(
-        fig, "客户州分布 · 购买用户 Top 10",
-        "2017 年 1 月至 2018 年 8 月 · 同一用户跨州购买时可在各州分别计入，州级用户数不能直接相加",
-    )
-    horizontal_bars(ax, top["buyers"], BLUE, "去重购买用户数（人）", lambda n: f"{n:,.0f}")
-    ax.set_yticks(range(len(top)), top["state"])
-    ax.invert_yaxis()
-    style_axis(ax, "各州覆盖的购买用户", "x")
-    save(fig, "t3_state_buyers.png")
 
 
 def plot_city(cities):
@@ -148,9 +126,9 @@ def plot_repurchase(cohorts):
 
 def main():
     setup_plot()
-    plot_city(read_result("city_top10"))
-    plot_segments(read_result("customer_segments"))
-    plot_repurchase(read_result("repurchase_90d"))
+    plot_city(read_result("t3_city_top10_2026-12-12.tsv"))
+    plot_segments(read_result("t3_customer_segments_2026-12-12.tsv"))
+    plot_repurchase(read_result("t3_repurchase_90d_2026-12-12.tsv"))
 
 
 if __name__ == "__main__":

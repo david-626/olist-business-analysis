@@ -12,7 +12,8 @@
 注意点
     - 只写 olist_self：默认模式下任一目标表非空就整体拒绝导入，防重复导入。
     - `--rebuild` 会执行 `sql/01_quality/00_setup.sql`（含 DROP DATABASE），仅在明确重建时使用；
-      `--verify-only` 只做只读复核，不复用导入结果。
+      `--verify-only` 核对原始文件清单，复用已有行数与字段类型回执，只读抽查 MySQL 保真样例。
+      日志与复核结果仍写入 `outputs/tables/`。
     - 复用本机 mysql.exe 的 login path，脚本不读取也不打印密码。
     - MySQL 客户端优先使用环境变量 MYSQL_BIN，未设置时使用 PATH 中的 mysql。
     - 商品项 `shipping_limit_date` 源文件只精确到分钟，导入时补 `:00`，Manifest 已标注“原始秒值不可恢复”。
@@ -237,7 +238,11 @@ def main():
     parser.add_argument("--login-path", default=os.environ.get("MYSQL_LOGIN_PATH", "olist"))
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--rebuild", action="store_true", help="Delete and recreate ONLY olist_self")
-    mode.add_argument("--verify-only", action="store_true", help="Resume fidelity checks using saved import counts/types; never write database data")
+    mode.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="复用已有行数和字段类型回执，只读核验 MySQL 保真样例，写入本地复核结果",
+    )
     args = parser.parse_args()
     if not Path(MYSQL).exists() and shutil.which(MYSQL) is None:
         raise FileNotFoundError("找不到 mysql；请设置 MYSQL_BIN 或把 MySQL bin 加入 PATH")

@@ -16,26 +16,21 @@
     - 全期热门品类图右侧 GMV 是独立坐标轴（twiny），只用于看形状，折点位置不能与左侧柱子的数值直接比较。
     - 同期增量图只画正向 Top 10；负向品类金额很小，不能据此理解为“没有下滑品类”。
     - 商品 ID 截断为前 8 位只为图面可读，核对时以结果表的完整 product_id 为准。
-    - 依赖 scripts/ 为工作目录（从 t7_charts 导入公共配色与保存函数）。
+    - 从仓库根目录运行，复用 t7_charts 的结果表读取和出图设置。
 """
 
-from t7_charts import BLUE, ORANGE, TABLES, save, setup_plot
+from t7_charts import BLUE, ORANGE, read_result, save, setup_plot
 
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, PercentFormatter
 import pandas as pd
 
 
-DATE = "2026-12-12"
 INK = "#20344A"
 MUTED = "#526477"
 GRID = "#E4EBF1"
 GMV_LINE = "#B45309"
 LIMIT = 10
-
-
-def read_result(name: str) -> pd.DataFrame:
-    return pd.read_csv(TABLES / f"t4_{name}_{DATE}.tsv", sep="\t")
 
 
 def category_names(values: pd.Series, translations: dict) -> pd.Series:
@@ -162,12 +157,12 @@ def plot_products(products, translations):
 
 def main():
     setup_plot()
-    growth = read_result("category_contribution")
+    growth = read_result("t4_category_contribution_2026-12-12.tsv")
     translations = growth.set_index("category_pt")["category_en"].dropna().to_dict()
-    plot_categories_full(read_result("popular_categories"), translations)
+    plot_categories_full(read_result("t4_popular_categories_2026-12-12.tsv"), translations)
     plot_categories_same_period(growth, translations)
-    plot_prices(read_result("price_bands_positive"))
-    plot_products(read_result("top_products"), translations)
+    plot_prices(read_result("t4_price_bands_positive_2026-12-12.tsv"))
+    plot_products(read_result("t4_top_products_2026-12-12.tsv"), translations)
 
 
 if __name__ == "__main__":

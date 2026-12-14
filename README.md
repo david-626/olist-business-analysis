@@ -38,7 +38,7 @@
 ```text
 sql/01_quality/     第 0 章：建库建表、双粒度分析表、只读验收
 sql/02_overview/    第 1 章：经营分析查询
-scripts/            导入、数据画像、TSV 导出与出图脚本
+scripts/            CSV 导入、数据画像与出图脚本
 notebooks/          pandas 独立复核（T6）
 outputs/tables/     结果表与校验证据（TSV / CSV / JSON / LOG）
 outputs/charts/     正式图表
@@ -90,7 +90,7 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 | 3 | 执行 `sql/01_quality/01_build_item_detail.sql` | 商品项粒度表 `item_detail` |
 | 4 | 执行 `sql/01_quality/02_build_order_analysis.sql` | 订单粒度表 `order_analysis` |
 | 5 | 执行 `sql/01_quality/03_acceptance_checks.sql` | 只读验收：金额对平、支付差异拆解、异常与时间范围 |
-| 6 | 执行 `sql/02_overview/01–04`，按对应文件名导出 TSV | 经营分析结果表 |
+| 6 | 执行 `sql/02_overview/01–04`，按绘图脚本使用的文件名手动导出 TSV | 经营分析结果表 |
 | 7 | 运行下方绘图命令 | 读取结果表并生成图表 |
 | 8 | 打开 `outputs/reports/report_ch1_business.md` | 经营概览报告 |
 
@@ -106,6 +106,7 @@ python scripts/t4_product_charts.py
 说明：
 
 - 第 2 步要求 `olist_self` 的 8 张空表已存在；库内已有数据时脚本会拒绝导入，需先确认是否要 `--rebuild`。
+- 已完成导入时，可运行 `python scripts/d0_1_import.py --verify-only` 复核。脚本核对原始文件清单，复用已有行数与字段类型回执，只读检查 MySQL 保真样例，并更新本地核验结果。
 - 第 3、4 步依赖第 2 步完成；第 5 步纯 `SELECT`，不修改数据。
 - 如需直接查看或重画图表，可使用仓库已有的 `outputs/tables/` 结果。脚本从仓库相对路径读取 TSV。
 - 数据质量画像可选：`python scripts/profile_raw.py`，输出 `outputs/raw_profile.txt`。
