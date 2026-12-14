@@ -4,7 +4,7 @@
 
 - 分析窗口：购买时间 `[2017-01-01, 2018-09-01)`，共 20 个月
 - 核心指标：商品成交额（GMV）、已交付订单数、客单价（AOV）
-- 交付物：[经营概览报告](outputs/reports/report_ch1_business.md)、15 张图表、数据底座验收脚本
+- 交付物：[经营分析报告](outputs/reports/report_ch1_business.md)、15 张图表、数据底座验收脚本
 
 ## 业务问题
 
@@ -42,7 +42,7 @@ scripts/            CSV 导入、数据画像与出图脚本
 notebooks/          pandas 独立复核（T6）
 outputs/tables/     结果表与校验证据（TSV / CSV / JSON / LOG）
 outputs/charts/     正式图表
-outputs/reports/    经营概览报告与结果表附录
+outputs/reports/    经营分析报告与结果表附录
 docs/               数据质量核验与业务口径
 data/               原始与中间数据，不纳入版本管理
 ```
@@ -92,7 +92,7 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 | 5 | 执行 `sql/01_quality/03_acceptance_checks.sql` | 只读验收：金额对平、支付差异拆解、异常与时间范围 |
 | 6 | 执行 `sql/02_overview/01–04`，按绘图脚本使用的文件名手动导出 TSV | 经营分析结果表 |
 | 7 | 运行下方绘图命令 | 读取结果表并生成图表 |
-| 8 | 打开 `outputs/reports/report_ch1_business.md` | 经营概览报告 |
+| 8 | 打开 `outputs/reports/report_ch1_business.md` | 经营分析报告 |
 
 在仓库根目录运行以下命令。第一条命令生成月度、季度、小时、订单购买结构和支付方式 5 张销售分析图。
 
@@ -134,7 +134,7 @@ python scripts/t4_product_charts.py
 
 ## 输出物
 
-- [经营概览报告](outputs/reports/report_ch1_business.md)（15 张图）
+- [经营分析报告](outputs/reports/report_ch1_business.md)（15 张图）
 - [附录 B 完整结果表](outputs/reports/report_ch1_business.md#附录-b-完整结果表)，含畅销商品 Top 50，原始 TSV 位于 `outputs/tables/`。
 - [图表目录](outputs/charts/)
 - 数据底座证据：`outputs/tables/d0_*`（导入回执、金额核对、异常清单）

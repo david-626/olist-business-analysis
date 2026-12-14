@@ -1,6 +1,6 @@
 # 决策与口径记录
 
-本文件记录 [Olist 经营概览报告](../outputs/reports/report_ch1_business.md)采用的数据范围、指标定义、拆解方法和核对规则。
+本文件记录 [Olist 经营分析报告](../outputs/reports/report_ch1_business.md)采用的数据范围、指标定义、拆解方法和核对规则。
 
 ## 数据范围与统计粒度（D-001、D-004、D-005、D-017）
 
