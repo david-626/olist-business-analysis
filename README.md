@@ -91,8 +91,17 @@ mysql_config_editor set --login-path=olist --host=127.0.0.1 --port=3306 --user=r
 | 4 | 执行 `sql/01_quality/02_build_order_analysis.sql` | 订单粒度表 `order_analysis` |
 | 5 | 执行 `sql/01_quality/03_acceptance_checks.sql` | 只读验收：金额对平、支付差异拆解、异常与时间范围 |
 | 6 | 执行 `sql/02_overview/01–04`，按对应文件名导出 TSV | 经营分析结果表 |
-| 7 | 运行 `scripts/t7_charts.py` 和其他 `t*_charts.py` | 读取结果表并生成图表 |
+| 7 | 运行下方绘图命令 | 读取结果表并生成图表 |
 | 8 | 打开 `outputs/reports/report_ch1_business.md` | 经营概览报告 |
+
+在仓库根目录运行以下命令。第一条命令生成月度、季度、小时、订单购买结构和支付方式 5 张销售分析图。
+
+```bash
+python scripts/t1_sales_charts.py
+python scripts/t7_charts.py
+python scripts/t3_customer_charts.py
+python scripts/t4_product_charts.py
+```
 
 说明：
 

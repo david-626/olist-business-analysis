@@ -1,4 +1,4 @@
-"""从已发布的经营结果表生成月度趋势、量价拆解、州结构和品类贡献图。
+"""从已发布的经营结果表生成量价拆解、州结构和品类贡献图。
 
 经营查询位于 sql/02_overview/01–04。本模块直接读取 outputs/tables/ 中的 TSV，
 并为其他绘图脚本提供通用配色、路径和保存函数。
@@ -35,53 +35,6 @@ def save(fig: plt.Figure, name: str) -> None:
     fig.savefig(path, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"saved {name}")
-
-
-def chart_monthly(t1: pd.DataFrame) -> None:
-    months = t1["purchase_month"].tolist()
-    x = list(range(len(t1)))
-
-    fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(11, 7.5), sharex=True, gridspec_kw={"height_ratios": [1, 1.2]}
-    )
-    ax1.plot(x, t1["valid_orders"], marker="o", markersize=3, label="有效订单", color=BLUE)
-    ax1.plot(x, t1["delivered_orders"], marker="o", markersize=3, label="已交付订单", color=ORANGE)
-    ax1.set_ylabel("订单数")
-    ax1.legend(frameon=False, loc="upper left")
-    ax1.grid(axis="y", alpha=0.25)
-
-    ax2.bar(x, t1["gmv"], color=BLUE, alpha=0.75, label="已交付 GMV")
-    ax2.set_ylabel("BRL")
-    ax2.set_xlabel("购买月份")
-    ax2.grid(axis="y", alpha=0.25)
-
-    peak = int(t1["gmv"].idxmax())
-    ax2.annotate(
-        f"2017-11\n{t1.loc[peak, 'gmv']:,.0f}",
-        xy=(peak, t1.loc[peak, "gmv"]),
-        xytext=(-14, 12),
-        textcoords="offset points",
-        ha="right",
-        fontsize=9,
-    )
-    ax2.annotate(
-        "边界月",
-        xy=(len(t1) - 1, t1.iloc[-1]["gmv"]),
-        xytext=(-6, 12),
-        textcoords="offset points",
-        ha="right",
-        fontsize=9,
-    )
-
-    ticks = x[::2]
-    if x[-1] not in ticks:
-        # Keep the final boundary month, but drop a too-close neighbour.
-        ticks = [t for t in ticks if x[-1] - t >= 2] + [x[-1]]
-    ax1.set_xticks(ticks)
-    ax1.set_xticklabels([months[i] for i in ticks], rotation=45, ha="right", fontsize=8)
-    fig.suptitle("月度趋势：订单量与商品成交额（2017-01～2018-08）", fontsize=13)
-    fig.tight_layout()
-    save(fig, "t1_monthly_trend.png")
 
 
 def chart_decomposition(t2: pd.DataFrame) -> None:
@@ -221,7 +174,6 @@ def read_result(filename: str) -> pd.DataFrame:
 
 
 def main() -> None:
-    monthly = read_result("t1_monthly_time_2026-12-12.tsv")
     decomposition = read_result("t2_decomposition_2026-12-10.tsv")
     state_full = read_result("t3_state_buyers_2026-12-12.tsv")
     state_change = read_result("t3_state_period_detail_2026-12-10.tsv")
@@ -229,7 +181,6 @@ def main() -> None:
 
     CHARTS.mkdir(parents=True, exist_ok=True)
     setup_plot()
-    chart_monthly(monthly)
     chart_decomposition(decomposition)
     chart_state_full(state_full)
     chart_state_change(state_full, state_change)
